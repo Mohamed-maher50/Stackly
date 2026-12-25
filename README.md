@@ -1,244 +1,383 @@
+
+<div align="center">
+
 # Stackly
 
-A modern, full-stack web application built with Next.js 15, TypeScript, and Prisma.
+### Organize. Manage. Deliver.
 
-## 🚀 Features
+A modern full-stack Kanban-style project management
+application built with scalable frontend patterns,
+predictable state management, and modular architecture.
 
-- **Modern Tech Stack**: Built with the latest Next.js 15 App Router
-- **Type Safety**: Full TypeScript implementation for robust development
-- **Database Integration**: Prisma ORM for seamless database management
-- **UI Components**: Comprehensive component library with Storybook
-- **Code Quality**: ESLint, Prettier, and Husky for consistent code standards
-- **Testing**: Vitest for unit and integration testing
-- **Developer Experience**: Hot reload, TypeScript support, and modern tooling
+![Next.js](https://img.shields.io/badge/Next.js-16-000000?style=for-the-badge&logo=nextdotjs)
+![React](https://img.shields.io/badge/React-19-20232A?style=for-the-badge&logo=react)
+![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?style=for-the-badge&logo=typescript)
+![Redux Toolkit](https://img.shields.io/badge/Redux_Toolkit-764ABC?style=for-the-badge&logo=redux)
+![MongoDB](https://img.shields.io/badge/MongoDB-47A248?style=for-the-badge&logo=mongodb)
+![Prisma](https://img.shields.io/badge/Prisma-6-2D3748?style=for-the-badge&logo=prisma)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4-06B6D4?style=for-the-badge&logo=tailwindcss)
+![Storybook](https://img.shields.io/badge/Storybook-10-FF4785?style=for-the-badge&logo=storybook)
 
-## 🛠️ Tech Stack
+[Overview](#overview) •
+[Features](#features) •
+[Architecture](#architecture) •
+[Getting Started](#getting-started)
 
-### Frontend
+</div>
 
-- **Framework**: [Next.js 15](https://nextjs.org/) with App Router
-- **Language**: [TypeScript](https://www.typescriptlang.org/)
-- **Styling**: CSS with modern styling solutions
-- **UI Development**: [Storybook](https://storybook.js.org/)
+---
 
-### Backend
+## Overview
 
-- **Database ORM**: [Prisma](https://www.prisma.io/)
-- **Runtime**: Node.js
+Stackly is a full-stack project management application
+designed around a flexible board, list, and card hierarchy.
 
-### Development Tools
+The project explores modern software engineering practices,
+including feature-based architecture, reusable component
+design, centralized state management, asynchronous API
+integration, and persistent data storage.
 
-- **Package Manager**: pnpm
-- **Code Quality**: ESLint, Prettier
-- **Git Hooks**: Husky
-- **Commit Standards**: Commitlint
-- **Testing**: Vitest
-- **Pre-commit**: lint-staged
+## Features
 
-## 📋 Prerequisites
+### Board Management
 
-Before you begin, ensure you have the following installed:
+- Create and manage project boards.
+- Navigate between board-specific views.
+- Board colors and customization.
+- Structured board and task relationships.
 
-- **Node.js**: Version specified in `.nvmrc` (use nvm for easy version management)
-- **pnpm**: Latest version
-- **Database**: Compatible with your Prisma configuration
+### List Management
 
-## 🚦 Getting Started
+- Create and rename lists.
+- Organize tasks into logical workflow stages.
+- Manage board-specific lists.
 
-### 1. Clone the Repository
+### Task Management
+
+- Create, update, and delete task cards.
+- Add task comments.
+- Manage task completion status.
+- Data models for priorities, labels, due dates,
+  attachments, checklists, and activity logs.
+
+### User Experience
+
+- Reusable UI components.
+- Sidebar-based navigation.
+- Dedicated settings view.
+- Motion and animation tooling.
+- Persistent client-side application state.
+
+Some task data fields are modeled for future or
+in-progress UI workflows.
+
+## Tech Stack
+
+| Category | Technology |
+|---|---|
+| Framework | Next.js 16 — App Router |
+| Frontend | React 19 |
+| Language | TypeScript 5 |
+| State Management | Redux Toolkit |
+| State Persistence | Redux Persist |
+| API Communication | Axios |
+| Backend | Next.js Route Handlers |
+| Database | MongoDB |
+| ORM | Prisma 6 |
+| Validation | Zod 4 |
+| Styling | Tailwind CSS 4 |
+| UI Components | Radix UI |
+| Animation | Motion |
+| Icons | Lucide React |
+| Component Development | Storybook 10 |
+| Testing Tooling | Vitest, Playwright |
+| Code Quality | ESLint, Prettier |
+| Git Hooks | Husky, lint-staged |
+| Commit Standards | Commitlint |
+| Package Manager | pnpm |
+
+## Architecture
+
+Stackly follows a feature-based architecture that organizes
+application logic around independent business domains.
+
+```mermaid
+flowchart TD
+    UI[React Components] --> H[Feature Hooks and Wrappers]
+    H --> S[Redux Toolkit]
+    H --> T[Async Thunks]
+    T --> A[API Layer - Axios]
+    A --> R[Next.js Route Handlers]
+    R --> P[Prisma ORM]
+    P --> DB[(MongoDB)]
+    T --> S
+    S --> UI
+    S --> L[Redux Persist]
+    L --> LS[(Local Storage)]
+```
+
+## Engineering Highlights
+
+### Feature-Based Architecture
+
+Each business domain maintains its own components,
+API services, state management, types, and utilities.
+
+This structure improves separation of concerns and
+provides a foundation for application growth.
+
+### State Management
+
+Redux Toolkit provides centralized application state
+through dedicated feature slices.
+
+The application uses:
+
+- Redux Toolkit slices.
+- Typed Redux hooks.
+- Async thunks.
+- Extra reducers.
+- Domain-specific selectors.
+- Redux Persist.
+- Centralized state reset.
+
+### Separation of Concerns
+
+Presentation components are separated from orchestration
+wrappers, API communication, and state management logic.
+
+This approach reduces component complexity and supports
+component reuse.
+
+### API Architecture
+
+Next.js Route Handlers expose nested REST resources
+that reflect the application's business hierarchy.
+
+```text
+/api/boards
+/api/boards/:boardId
+/api/boards/:boardId/lists
+/api/boards/:boardId/lists/:listId
+/api/boards/:boardId/lists/:listId/cards
+/api/boards/:boardId/lists/:listId/cards/:cardId
+/api/boards/:boardId/lists/:listId/cards/:cardId/comments
+```
+
+### Database Architecture
+
+MongoDB and Prisma provide persistent storage for
+boards, lists, cards, and embedded task data.
+
+```mermaid
+erDiagram
+    BOARD ||--o{ LIST : contains
+    BOARD ||--o{ CARD : contains
+    LIST ||--o{ CARD : contains
+
+    BOARD {
+        string id
+        string title
+        string description
+        boolean archived
+        datetime createdAt
+    }
+
+    LIST {
+        string id
+        string boardId
+        string title
+        string accentColor
+        boolean archived
+    }
+
+    CARD {
+        string id
+        string boardId
+        string listId
+        string title
+        string description
+        string priority
+        boolean done
+        datetime dueDate
+    }
+```
+
+## Project Structure
+
+```text
+Stackly/
+├── app/
+│   ├── api/
+│   ├── layout.tsx
+│   ├── loading.tsx
+│   └── page.tsx
+│
+├── components/
+│   ├── Navbar/
+│   ├── Sidebar/
+│   ├── settings/
+│   └── ui/
+│
+├── features/
+│   ├── api/
+│   ├── boards/
+│   │   ├── api/
+│   │   ├── components/
+│   │   ├── hooks/
+│   │   ├── mocks/
+│   │   └── store/
+│   ├── lists/
+│   │   ├── api/
+│   │   ├── components/
+│   │   └── store/
+│   └── cards/
+│       ├── api/
+│       ├── components/
+│       └── store/
+│
+├── hooks/
+├── lib/
+│   ├── App.store.ts
+│   ├── App.hooks.ts
+│   ├── AppMainSlice.tsx
+│   ├── api.response.ts
+│   └── prisma.ts
+│
+├── prisma/
+│   └── schema.prisma
+├── utils/
+├── public/
+├── .storybook/
+├── .husky/
+└── package.json
+```
+
+## Getting Started
+
+### Prerequisites
+
+- Node.js >= 24.11.1
+- pnpm >= 8.15.7
+- MongoDB Atlas or a MongoDB replica set
+
+### Clone the Repository
 
 ```bash
 git clone https://github.com/Mohamed-maher50/Stackly.git
 cd Stackly
 ```
 
-### 2. Install Dependencies
+### Environment Variables
+
+Create a `.env` file before installing dependencies.
+
+```env
+DATABASE_URL="your-mongodb-connection-string"
+```
+
+Use a dedicated development database and never commit
+database credentials.
+
+### Install Dependencies
 
 ```bash
 pnpm install
 ```
 
-### 3. Environment Setup
-
-Create a `.env` file in the root directory and configure your environment variables:
-
-```env
-# Database
-DATABASE_URL="your-database-connection-string"
-
-# Add other environment variables as needed
-```
-
-### 4. Database Setup
+### Initialize the Database
 
 ```bash
-# Generate Prisma Client
-pnpm prisma generate
-
-# Run database migrations
-pnpm prisma migrate dev
-
-# (Optional) Seed the database
-pnpm prisma db seed
+pnpm exec prisma generate
+pnpm exec prisma db push
 ```
 
-### 5. Run the Development Server
+### Run the Application
 
 ```bash
-pnpm dev
+pnpm start:dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) in your browser to see the application.
+Open http://localhost:3000 in your browser.
 
-## 📜 Available Scripts
+## Available Scripts
 
-### Development
+| Command | Description |
+|---|---|
+| `pnpm start:dev` | Start development server |
+| `pnpm build` | Build application |
+| `pnpm start` | Start production server |
+| `pnpm lint` | Run ESLint with fixes |
+| `pnpm prettier` | Format source code |
+| `pnpm storybook` | Start Storybook |
+| `pnpm build-storybook` | Build Storybook |
+| `pnpm exec vitest` | Run configured testing tooling |
 
-- `pnpm dev` - Start the development server
-- `pnpm build` - Build the production application
-- `pnpm start` - Start the production server
-- `pnpm lint` - Run ESLint
-- `pnpm test` - Run tests with Vitest
+## Component Development
 
-### Storybook
-
-- `pnpm storybook` - Start Storybook development server
-- `pnpm build-storybook` - Build Storybook for production
-
-### Database
-
-- `pnpm prisma studio` - Open Prisma Studio
-- `pnpm prisma migrate dev` - Create and apply migrations
-- `pnpm prisma generate` - Generate Prisma Client
-
-## 📁 Project Structure
-
-```
-Stackly/
-├── app/                # Next.js App Router pages and layouts
-├── components/         # Reusable React components
-├── features/          # Feature-based modules
-├── hooks/             # Custom React hooks
-├── lib/               # Utility libraries and configurations
-├── prisma/            # Prisma schema and migrations
-├── public/            # Static assets
-├── utils/             # Utility functions
-├── .husky/            # Git hooks configuration
-├── .storybook/        # Storybook configuration
-└── .vscode/           # VSCode settings
-```
-
-## 🎨 Component Development
-
-This project uses Storybook for component development and documentation. To develop components in isolation:
+Storybook is configured to support isolated component
+development and documentation.
 
 ```bash
 pnpm storybook
 ```
 
-Visit [http://localhost:6006](http://localhost:6006) to view the component library.
+Open http://localhost:6006.
 
-## 🧪 Testing
+## Code Quality
 
-Run the test suite:
+The project includes modern development tooling:
 
-```bash
-# Run all tests
-pnpm test
+- ESLint
+- Prettier
+- Husky
+- lint-staged
+- Commitlint
+- TypeScript
+- Conventional Commits
 
-# Run tests in watch mode
-pnpm test:watch
+## Roadmap
 
-# Generate coverage report
-pnpm test:coverage
-```
+- [x] Feature-based architecture
+- [x] Board, list, and card management
+- [x] Redux Toolkit integration
+- [x] Persistent client state
+- [x] REST API integration
+- [x] MongoDB and Prisma integration
+- [x] Storybook configuration
+- [x] Vitest configuration
+- [x] Git hooks and commit standards
+- [ ] Authentication and authorization
+- [ ] Secure development-only reset functionality
+- [ ] Expanded automated test coverage
+- [ ] Drag-and-drop task management
+- [ ] Real-time collaboration
+- [ ] CI/CD pipeline
+- [ ] Production deployment
 
-## 🔧 Code Quality
+## Project Status
 
-This project enforces code quality through:
+Stackly is an active development prototype.
 
-- **ESLint**: Linting rules for consistent code style
-- **Prettier**: Code formatting
-- **Husky**: Git hooks for pre-commit checks
-- **Commitlint**: Conventional commit message format
-- **lint-staged**: Run linters on staged files
+Authentication, authorization, and production security
+hardening are required before public deployment.
 
-Commits must follow the [Conventional Commits](https://www.conventionalcommits.org/) specification.
+## Author
 
-### Commit Message Format
+### Mohamed Maher
 
-```
-type(scope): subject
+**Frontend Software Engineer**
 
-[optional body]
+Focused on modern frontend architecture, maintainable
+applications, state management, and user experience.
 
-[optional footer]
-```
-
-**Types**: `feat`, `fix`, `docs`, `style`, `refactor`, `test`, `chore`
-
-## 🚀 Deployment
-
-### Deploy on Vercel
-
-The easiest way to deploy this Next.js application is using [Vercel](https://vercel.com):
-
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https://github.com/Mohamed-maher50/Stackly)
-
-### Environment Variables
-
-Ensure all required environment variables are configured in your deployment platform:
-
-- `DATABASE_URL`
-- Add other production environment variables
-
-### Build Steps
-
-1. Install dependencies: `pnpm install`
-2. Generate Prisma Client: `pnpm prisma generate`
-3. Build the application: `pnpm build`
-4. Start the server: `pnpm start`
-
-## 📚 Learning Resources
-
-- [Next.js Documentation](https://nextjs.org/docs) - Learn about Next.js features and API
-- [Prisma Documentation](https://www.prisma.io/docs) - Learn about Prisma ORM
-- [TypeScript Handbook](https://www.typescriptlang.org/docs/) - TypeScript language reference
-- [Storybook Documentation](https://storybook.js.org/docs) - Component development guide
-
-## 🤝 Contributing
-
-Contributions are welcome! Please follow these steps:
-
-1. Fork the repository
-2. Create a feature branch: `git checkout -b feature/amazing-feature`
-3. Commit your changes: `git commit -m 'feat: add amazing feature'`
-4. Push to the branch: `git push origin feature/amazing-feature`
-5. Open a Pull Request
-
-Please ensure your code:
-
-- Follows the existing code style
-- Passes all tests
-- Includes appropriate documentation
-- Uses conventional commit messages
-
-## 📝 License
-
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
-
-## 👨‍💻 Author
-
-**Mohamed Maher**
-
-- GitHub: [@Mohamed-maher50](https://github.com/Mohamed-maher50)
-
-## 🙏 Acknowledgments
-
-- [Next.js](https://nextjs.org/) team for the amazing framework
-- [Vercel](https://vercel.com/) for hosting and deployment platform
-- All contributors and open-source libraries used in this project
+[![GitHub](https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github)](https://github.com/Mohamed-maher50)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge&logo=linkedin)](https://www.linkedin.com/in/mohamed-maher-2937a1204/)
 
 ---
 
-Made with ❤️ using Next.js and TypeScript
+<div align="center">
+
+**Stackly — Built with modern web engineering practices.**
+
+</div>
